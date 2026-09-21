@@ -19,6 +19,7 @@ const ENRICH_VERIFY_ALLOWLIST: ReadonlySet<string> = new Set([
   "chris@shieldfunding.com",
   "ricky@profitsystems.co",
   "marc.b.perkins@gmail.com",
+  "rickymarketing007@gmail.com",
 ]);
 
 /** Minimal user shape needed for permission checks. */
