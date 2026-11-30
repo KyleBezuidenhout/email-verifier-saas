@@ -71,7 +71,7 @@ export function JobTable({ jobs, onDelete, onCancel, hitRateHeader = "% found" }
     <div className="glass-card overflow-hidden">
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-dashboard-border">
-          <thead style={{ background: 'rgba(13, 15, 18, 0.5)' }}>
+          <thead className="bg-dashboard-surface/50">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-dashboard-text-muted uppercase tracking-wider">
                 Job ID
@@ -96,7 +96,7 @@ export function JobTable({ jobs, onDelete, onCancel, hitRateHeader = "% found" }
               </th>
             </tr>
           </thead>
-          <tbody style={{ background: 'rgba(13, 15, 18, 0.3)' }} className="divide-y divide-dashboard-border">
+          <tbody className="bg-dashboard-surface/30 divide-y divide-dashboard-border">
             {jobs.map((job) => {
               // Only calculate hit rate after job is completed.
               // Enrichment + verification both count (valid + catchall) as a
@@ -129,7 +129,7 @@ export function JobTable({ jobs, onDelete, onCancel, hitRateHeader = "% found" }
                 className={`transition-colors ${rowViewable ? "hover:bg-dashboard-card/50 cursor-pointer" : "cursor-default"}`}
                 onClick={(e) => handleRowClick(job.id, e)}
               >
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-mono" style={{ color: '#C8D2DC' }}>
+                <td className="px-6 py-4 whitespace-nowrap text-sm font-mono text-dashboard-text">
                   <div className="flex items-center gap-2">
                     <span
                       title={job.job_name || job.id}
@@ -150,7 +150,7 @@ export function JobTable({ jobs, onDelete, onCancel, hitRateHeader = "% found" }
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-dashboard-text-muted">
                   {formatDate(job.created_at)}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm" style={{ color: '#C8D2DC' }}>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-dashboard-text">
                   {job.total_leads}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
@@ -264,19 +264,19 @@ export function JobTable({ jobs, onDelete, onCancel, hitRateHeader = "% found" }
                 </svg>
               </div>
             </div>
-            <h2 className="text-xl font-bold text-white text-center mb-3">
+            <h2 className="text-xl font-bold text-dashboard-text text-center mb-3">
               Credits Are Non-Refundable
             </h2>
-            <p className="text-gray-400 text-center mb-8 leading-relaxed">
+            <p className="text-dashboard-text-muted text-center mb-8 leading-relaxed">
               Credits for this job are deducted when processing begins and{" "}
-              <strong className="text-white">cannot be refunded</strong>, even if you{" "}
+              <strong className="text-dashboard-text">cannot be refunded</strong>, even if you{" "}
               {catchallWarning.action === "cancel" ? "cancel" : "delete"} the job.
               The full credit cost for all emails in this job will still apply.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setCatchallWarning(null)}
-                className="flex-1 px-6 py-3 bg-white/5 border border-white/10 text-white rounded-xl font-medium hover:bg-white/10 transition-all"
+                className="flex-1 px-6 py-3 bg-dashboard-surface-alt border border-dashboard-border text-dashboard-text rounded-xl font-medium hover:bg-dashboard-card transition-all"
               >
                 Go Back
               </button>

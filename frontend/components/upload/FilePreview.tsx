@@ -167,7 +167,7 @@ export function FilePreview({ file, onMappingChange, mode = 'enrichment' }: File
   if (loading) {
     return (
       <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-        <p className="text-sm text-gray-600">Loading preview...</p>
+        <p className="text-sm text-dashboard-text-muted">Loading preview...</p>
       </div>
     );
   }
@@ -246,14 +246,14 @@ export function FilePreview({ file, onMappingChange, mode = 'enrichment' }: File
       {/* Preview Table */}
       {preview.length > 0 && (
         <div className="glass-card overflow-hidden">
-          <div className="px-4 py-2 border-b border-dashboard-border" style={{ background: 'rgba(13, 15, 18, 0.5)' }}>
+          <div className="px-4 py-2 border-b border-dashboard-border bg-dashboard-surface/50">
             <p className="text-sm font-medium text-dashboard-text">
               Preview (first 5 rows)
             </p>
           </div>
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-dashboard-border">
-              <thead style={{ background: 'rgba(13, 15, 18, 0.5)' }}>
+              <thead className="bg-dashboard-surface/50">
                 <tr>
                   {headers.map((header) => (
                     <th
@@ -265,7 +265,7 @@ export function FilePreview({ file, onMappingChange, mode = 'enrichment' }: File
                   ))}
                 </tr>
               </thead>
-              <tbody style={{ background: 'rgba(13, 15, 18, 0.3)' }} className="divide-y divide-dashboard-border">
+              <tbody className="bg-dashboard-surface/30 divide-y divide-dashboard-border">
                 {preview.map((row, i) => (
                   <tr key={i}>
                     {headers.map((header) => (

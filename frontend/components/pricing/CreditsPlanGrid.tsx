@@ -43,9 +43,10 @@ function getCtaLabel(plan: PlanDef, isCurrentPlan: boolean): string {
   return "Get Started";
 }
 
+// Theme-aware: dark surface in dark mode, white in light mode.
 const cardStyle = {
-  background: "#0a0a0a",
-  border: "1px solid rgba(255,255,255,0.12)",
+  background: "rgb(var(--ds-surface))",
+  border: "1px solid rgb(var(--ds-border))",
 } as const;
 
 const PLAN_ORDER = PLANS.map((p) => p.id);

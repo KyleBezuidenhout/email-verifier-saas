@@ -6,9 +6,10 @@ import { getPlanById } from "@/lib/plans";
 import { CreditsPlanGrid } from "@/components/pricing/CreditsPlanGrid";
 import { apiClient } from "@/lib/api";
 
+// Theme-aware: resolves to the dark surface in dark mode, white in light mode.
 const cardStyle = {
-  background: "#0a0a0a",
-  border: "1px solid rgba(255,255,255,0.12)",
+  background: "rgb(var(--ds-surface))",
+  border: "1px solid rgb(var(--ds-border))",
 } as const;
 
 export default function GetCreditsPage() {
@@ -44,7 +45,7 @@ export default function GetCreditsPage() {
       <section className="px-6 lg:px-8 py-16">
         <div className="max-w-7xl mx-auto">
           {/* Universal Policy Statement */}
-          <p className="text-center text-white text-lg font-medium mb-12">
+          <p className="text-center text-dashboard-text text-lg font-medium mb-12">
             1 Credit = 1 Email Found.
           </p>
           <CreditsPlanGrid

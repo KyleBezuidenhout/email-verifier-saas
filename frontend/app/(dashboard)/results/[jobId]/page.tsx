@@ -371,7 +371,7 @@ export default function ResultsPage() {
 
         <div className="overflow-x-auto mt-4">
           <table className="min-w-full divide-y divide-dashboard-border">
-            <thead style={{ background: 'rgba(13, 15, 18, 0.5)' }}>
+            <thead className="bg-dashboard-surface/50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-dashboard-text-muted">
                   First name
@@ -399,19 +399,19 @@ export default function ResultsPage() {
                 ))}
               </tr>
             </thead>
-            <tbody style={{ background: 'rgba(13, 15, 18, 0.3)' }} className="divide-y divide-dashboard-border">
+            <tbody className="bg-dashboard-surface/30 divide-y divide-dashboard-border">
               {previewLeads.map((lead) => (
                 <tr key={lead.id} className="hover:bg-dashboard-card/50 transition-colors">
-                  <td className="px-6 py-4 whitespace-nowrap text-sm" style={{ color: '#C8D2DC' }}>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-dashboard-text">
                     {lead.first_name}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm" style={{ color: '#C8D2DC' }}>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-dashboard-text">
                     {lead.last_name}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm" style={{ color: '#C8D2DC' }}>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-dashboard-text">
                     {lead.domain}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm" style={{ color: '#C8D2DC' }}>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-dashboard-text">
                     {lead.email}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
@@ -443,7 +443,7 @@ export default function ResultsPage() {
                       )}
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm" style={{ color: '#C8D2DC' }}>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-dashboard-text">
                     {(() => {
                       const mxType = getProviderFromMX(lead.mx_record, lead.mx_provider);
                       return mxType.charAt(0).toUpperCase() + mxType.slice(1); // Capitalize first letter
@@ -451,7 +451,7 @@ export default function ResultsPage() {
                   </td>
                   {/* Dynamic cells from extra_data */}
                   {extraColumns.map((col) => (
-                    <td key={col} className="px-6 py-4 whitespace-nowrap text-sm" style={{ color: '#C8D2DC' }}>
+                    <td key={col} className="px-6 py-4 whitespace-nowrap text-sm text-dashboard-text">
                       {lead.extra_data?.[col] || "-"}
                     </td>
                   ))}
