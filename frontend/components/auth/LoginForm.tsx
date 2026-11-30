@@ -58,7 +58,7 @@ export function LoginForm() {
       )}
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-white mb-2">
+        <label htmlFor="email" className="block text-sm font-medium text-dashboard-text mb-2">
           Email address
         </label>
         <input
@@ -73,7 +73,7 @@ export function LoginForm() {
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium text-white mb-2">
+        <label htmlFor="password" className="block text-sm font-medium text-dashboard-text mb-2">
           Password
         </label>
         <div className="relative">
@@ -90,7 +90,7 @@ export function LoginForm() {
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-gray-400 hover:text-white focus:outline-none focus:ring-2 focus:ring-[#0099FF] focus:ring-offset-2 focus:ring-offset-black"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-md text-dashboard-text-muted hover:text-dashboard-text focus:outline-none focus:ring-2 focus:ring-[#0099FF] focus:ring-offset-2 focus:ring-offset-dashboard-bg"
             aria-label={showPassword ? "Hide password" : "Show password"}
           >
             {showPassword ? <EyeOff className="h-4 w-4" strokeWidth={1.75} /> : <Eye className="h-4 w-4" strokeWidth={1.75} />}
@@ -105,9 +105,9 @@ export function LoginForm() {
             type="checkbox"
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
-            className="h-4 w-4 flex-shrink-0 text-[#0099FF] focus:ring-[#0099FF] border-white/10 rounded bg-white/5"
+            className="h-4 w-4 flex-shrink-0 text-[#0099FF] focus:ring-[#0099FF] border-dashboard-border rounded bg-dashboard-surface-alt"
           />
-          <label htmlFor="remember-me" className="block text-sm text-gray-400 whitespace-nowrap">
+          <label htmlFor="remember-me" className="block text-sm text-dashboard-text-muted whitespace-nowrap">
             Remember me
           </label>
         </div>
@@ -128,7 +128,7 @@ export function LoginForm() {
         {loading ? <LoadingSpinner size="sm" /> : "Sign in"}
       </button>
 
-      <p className="text-center text-sm text-gray-400">
+      <p className="text-center text-sm text-dashboard-text-muted">
         Don&apos;t have an account?{" "}
         <Link href="/register" className="text-[#0099FF] hover:text-[#0099FF]/80 font-medium">
           Sign up

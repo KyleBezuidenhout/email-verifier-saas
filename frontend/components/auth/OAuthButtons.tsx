@@ -44,7 +44,7 @@ export function OAuthButtons() {
         type="button"
         onClick={handleGoogleOAuth}
         disabled={loading}
-        className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg border border-white/10 bg-white/5 text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[#0099FF] focus:ring-offset-2 focus:ring-offset-black disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+        className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-lg border border-dashboard-border bg-dashboard-surface-alt text-dashboard-text hover:bg-dashboard-card focus:outline-none focus:ring-2 focus:ring-[#0099FF] focus:ring-offset-2 focus:ring-offset-dashboard-bg disabled:opacity-50 disabled:cursor-not-allowed transition-all"
       >
         {loading ? (
           <LoadingSpinner size="sm" />
@@ -63,10 +63,10 @@ export function OAuthDivider() {
   return (
     <div className="relative">
       <div className="absolute inset-0 flex items-center">
-        <div className="w-full border-t border-white/10" />
+        <div className="w-full border-t border-dashboard-border" />
       </div>
       <div className="relative flex justify-center text-sm">
-        <span className="px-4 text-gray-500" style={{ backgroundColor: "rgba(13, 15, 18, 0.9)" }}>or</span>
+        <span className="px-4 text-dashboard-text-muted" style={{ backgroundColor: "rgb(var(--ds-surface))" }}>or</span>
       </div>
     </div>
   );

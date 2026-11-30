@@ -21,71 +21,78 @@ module.exports = {
           'border': '#252A31',        // Subtle border color (neutral gray)
           'muted': '#6B7280',         // Muted text for secondary content
         },
-        // Unified Black Glass Design System (formerly Apple-inspired)
+        // ------------------------------------------------------------------
+        // THEME-AWARE FILLS
+        // Surface/bg/text/border read from CSS variables (see globals.css),
+        // so a single `.dark` class on <html> swaps every fill at once.
+        // Accent (#0099FF) and status colors are LITERAL on purpose: they must
+        // stay identical in both light and dark mode.
+        // ------------------------------------------------------------------
+        // Unified Glass Design System (formerly Apple-inspired)
         'apple': {
-          'bg': '#000000',            // Pure Black - Main background
-          'surface': '#0A0C0F',       // Near black - Cards, modals, sidebars
-          'surface-hover': '#161A1F', // Hover state for surfaces
-          'border': '#1E2228',        // Subtle dark borders
-          'accent': '#0099FF',        // Vibrant Blue - Primary actions
-          'text': '#F5F5F7',          // Off-White - Primary text and icons
-          'text-muted': '#6B7280',    // Secondary/muted text
-          'success': '#22c55e',       // Standard Green - Success states (matches rgb(34, 197, 94))
-          'warning': '#FF9500',       // Orange for warnings
-          'error': '#FF3B30',         // System Red for errors
+          'bg': 'rgb(var(--ds-bg) / <alpha-value>)',
+          'surface': 'rgb(var(--ds-surface) / <alpha-value>)',
+          'surface-hover': 'rgb(var(--ds-surface-alt) / <alpha-value>)',
+          'border': 'rgb(var(--ds-border) / <alpha-value>)',
+          'accent': '#0099FF',        // Vibrant Blue - Primary actions (fixed)
+          'text': 'rgb(var(--ds-text) / <alpha-value>)',
+          'text-muted': 'rgb(var(--ds-text-muted) / <alpha-value>)',
+          'success': '#22c55e',       // Standard Green - Success states (fixed)
+          'warning': '#FF9500',       // Orange for warnings (fixed)
+          'error': '#FF3B30',         // System Red for errors (fixed)
         },
-        // Dashboard Dark Theme - Matching landing page
-        'dashboard-dark': '#000000',
+        // Dashboard theme - theme-aware fills, fixed accent
+        'dashboard-dark': 'rgb(var(--ds-bg) / <alpha-value>)',
         'dashboard': {
-          'bg': '#000000',            // Pure Black background
-          'surface': '#0D0F12',       // Near black for cards
-          'surface-alt': '#121418',   // Slightly lighter surface
-          'card': '#161A1F',          // Card backgrounds
-          'border': '#1E2228',        // Subtle border
-          'border-light': '#252A31',  // Lighter border
-          'accent': '#0099FF',        // Vibrant Blue
-          'text': '#F0F4F8',          // Off-White text
-          'text-muted': '#6B7280',    // Muted text
+          'bg': 'rgb(var(--ds-bg) / <alpha-value>)',
+          'surface': 'rgb(var(--ds-surface) / <alpha-value>)',
+          'surface-alt': 'rgb(var(--ds-surface-alt) / <alpha-value>)',
+          'card': 'rgb(var(--ds-card) / <alpha-value>)',
+          'border': 'rgb(var(--ds-border) / <alpha-value>)',
+          'border-light': 'rgb(var(--ds-border-light) / <alpha-value>)',
+          'accent': '#0099FF',        // Vibrant Blue (fixed)
+          'text': 'rgb(var(--ds-text) / <alpha-value>)',
+          'text-muted': 'rgb(var(--ds-text-muted) / <alpha-value>)',
         },
-        // Legacy Dashbrd support (mapped to black glass for consistency)
+        // Legacy Dashbrd support (mapped to theme-aware fills)
         'dashbrd': {
-          'bg': '#000000',
-          'card': '#0D0F12',
-          'card-hover': '#161A1F',
-          'border': '#1E2228',
-          'border-light': '#252A31',
+          'bg': 'rgb(var(--ds-bg) / <alpha-value>)',
+          'card': 'rgb(var(--ds-surface) / <alpha-value>)',
+          'card-hover': 'rgb(var(--ds-surface-alt) / <alpha-value>)',
+          'border': 'rgb(var(--ds-border) / <alpha-value>)',
+          'border-light': 'rgb(var(--ds-border-light) / <alpha-value>)',
           'accent': '#0099FF',
           'accent-glow': 'rgba(0, 153, 255, 0.2)',
-          'text': '#F5F5F7',
-          'text-muted': '#6B7280',
-          'text-subtle': '#6B7280',
+          'text': 'rgb(var(--ds-text) / <alpha-value>)',
+          'text-muted': 'rgb(var(--ds-text-muted) / <alpha-value>)',
+          'text-subtle': 'rgb(var(--ds-text-muted) / <alpha-value>)',
           'success': '#34C759',
           'warning': '#FF9500',
           'error': '#FF3B30',
         },
-        // OmniVerifier Design System (legacy - mapped to black glass)
-        'omni-black': '#000000',
-        'omni-dark': '#0D0F12',
+        // OmniVerifier Design System (legacy - theme-aware fills)
+        'omni-black': 'rgb(var(--ds-bg) / <alpha-value>)',
+        'omni-dark': 'rgb(var(--ds-surface) / <alpha-value>)',
         'omni-cyan': '#0099FF',
-        'omni-white': '#F5F5F7',
-        'omni-gray': '#6B7280',
-        'omni-light-gray': '#6B7280',
-        'omni-border': '#1E2228',
+        'omni-white': 'rgb(var(--ds-text) / <alpha-value>)',
+        'omni-gray': 'rgb(var(--ds-text-muted) / <alpha-value>)',
+        'omni-light-gray': 'rgb(var(--ds-text-muted) / <alpha-value>)',
+        'omni-border': 'rgb(var(--ds-border) / <alpha-value>)',
         // Legacy support
-        border: '#1E2228',
-        background: '#000000',
-        foreground: '#F5F5F7',
+        border: 'rgb(var(--ds-border) / <alpha-value>)',
+        background: 'rgb(var(--ds-bg) / <alpha-value>)',
+        foreground: 'rgb(var(--ds-text) / <alpha-value>)',
         primary: {
           DEFAULT: '#0099FF',
           foreground: '#FFFFFF',
         },
         secondary: {
-          DEFAULT: '#0D0F12',
-          foreground: '#F5F5F7',
+          DEFAULT: 'rgb(var(--ds-surface) / <alpha-value>)',
+          foreground: 'rgb(var(--ds-text) / <alpha-value>)',
         },
         muted: {
-          DEFAULT: '#6B7280',
-          foreground: '#6B7280',
+          DEFAULT: 'rgb(var(--ds-text-muted) / <alpha-value>)',
+          foreground: 'rgb(var(--ds-text-muted) / <alpha-value>)',
         },
         accent: {
           DEFAULT: '#0099FF',

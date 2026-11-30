@@ -5,16 +5,58 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * THEME PALETTES
+   * Values are space-separated RGB channels so Tailwind's `/opacity` syntax
+   * (e.g. bg-dashboard-surface/80) keeps working via rgb(var(--x) / <alpha>).
+   * LIGHT is the base (:root); DARK overrides when <html class="dark">.
+   * Accent (#0099FF) + status colors live in tailwind.config.js and never
+   * change — only these fills swap between modes.
+   */
+  :root {
+    --ds-bg: 250 250 248;          /* #FAFAF8 warm off-white page */
+    --ds-surface: 255 255 255;     /* #FFFFFF cards, sidebar, header */
+    --ds-surface-alt: 243 243 240; /* #F3F3F0 subtle wells / hovers */
+    --ds-card: 255 255 255;        /* #FFFFFF card backgrounds */
+    --ds-border: 229 231 235;      /* #E5E7EB hairline border */
+    --ds-border-light: 209 213 219;/* #D1D5DB stronger border */
+    --ds-text: 31 41 55;           /* #1F2937 near-black body text */
+    --ds-text-muted: 107 114 128;  /* #6B7280 muted text */
+    /* Glass/overlay tints, driven per-theme so the look is preserved */
+    --ds-glass: 255 255 255;       /* glass base fill */
+    --ds-glass-alpha: 0.72;        /* glass fill opacity */
+    --ds-inset: 16 24 40;          /* inset highlight / shadow base */
+    --ds-inset-alpha: 0.04;
+    --ds-shadow-alpha: 0.08;       /* card drop shadow strength */
+  }
+
+  .dark {
+    --ds-bg: 0 0 0;                /* #000000 pure black */
+    --ds-surface: 13 15 18;        /* #0D0F12 near black */
+    --ds-surface-alt: 18 20 24;    /* #121418 */
+    --ds-card: 22 26 31;           /* #161A1F */
+    --ds-border: 30 34 40;         /* #1E2228 */
+    --ds-border-light: 37 42 49;   /* #252A31 */
+    --ds-text: 240 244 248;        /* #F0F4F8 off-white */
+    --ds-text-muted: 107 114 128;  /* #6B7280 */
+    --ds-glass: 13 15 18;
+    --ds-glass-alpha: 0.7;
+    --ds-inset: 255 255 255;
+    --ds-inset-alpha: 0.03;
+    --ds-shadow-alpha: 0.3;
+  }
+
   * {
     @apply border-dashboard-border;
   }
 
   body {
-    @apply bg-black text-apple-text font-sans;
+    @apply bg-dashboard-bg text-dashboard-text font-sans;
     font-family: 'Inter', 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   html {
@@ -27,77 +69,77 @@
 @layer components {
   /* Glass Card Components - Modern glassmorphism matching sidebar */
   .glass-card {
-    background: rgba(13, 15, 18, 0.7);
+    background: rgb(var(--ds-glass) / var(--ds-glass-alpha));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgb(var(--ds-border));
     border-radius: 12px;
     box-shadow: 
-      0 4px 24px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      0 4px 24px rgba(16, 24, 40, var(--ds-shadow-alpha)),
+      inset 0 1px 0 rgb(var(--ds-inset) / var(--ds-inset-alpha));
     transition: all 0.3s ease;
   }
 
   .glass-card-hover {
-    background: rgba(13, 15, 18, 0.7);
+    background: rgb(var(--ds-glass) / var(--ds-glass-alpha));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgb(var(--ds-border));
     border-radius: 12px;
     box-shadow: 
-      0 4px 24px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      0 4px 24px rgba(16, 24, 40, var(--ds-shadow-alpha)),
+      inset 0 1px 0 rgb(var(--ds-inset) / var(--ds-inset-alpha));
     transition: all 0.3s ease;
   }
 
   .glass-card-hover:hover {
-    background: rgba(13, 15, 18, 0.85);
+    background: rgb(var(--ds-glass) / 0.85);
     border-color: rgba(0, 153, 255, 0.2);
     box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.4),
+      0 8px 32px rgba(16, 24, 40, calc(var(--ds-shadow-alpha) + 0.1)),
       0 0 0 1px rgba(0, 153, 255, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      inset 0 1px 0 rgb(var(--ds-inset) / var(--ds-inset-alpha));
     transform: translateY(-1px);
   }
 
   /* Card component - updated to use glass effect */
   .dashbrd-card {
-    background: rgba(13, 15, 18, 0.7);
+    background: rgb(var(--ds-glass) / var(--ds-glass-alpha));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgb(var(--ds-border));
     border-radius: 12px;
     box-shadow: 
-      0 4px 24px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      0 4px 24px rgba(16, 24, 40, var(--ds-shadow-alpha)),
+      inset 0 1px 0 rgb(var(--ds-inset) / var(--ds-inset-alpha));
     transition: all 0.3s ease;
   }
 
   .dashbrd-card-hover {
-    background: rgba(13, 15, 18, 0.7);
+    background: rgb(var(--ds-glass) / var(--ds-glass-alpha));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgb(var(--ds-border));
     border-radius: 12px;
     box-shadow: 
-      0 4px 24px rgba(0, 0, 0, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      0 4px 24px rgba(16, 24, 40, var(--ds-shadow-alpha)),
+      inset 0 1px 0 rgb(var(--ds-inset) / var(--ds-inset-alpha));
     transition: all 0.3s ease;
   }
 
   .dashbrd-card-hover:hover {
-    background: rgba(13, 15, 18, 0.85);
+    background: rgb(var(--ds-glass) / 0.85);
     border-color: rgba(0, 153, 255, 0.2);
     box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.4),
+      0 8px 32px rgba(16, 24, 40, calc(var(--ds-shadow-alpha) + 0.1)),
       0 0 0 1px rgba(0, 153, 255, 0.1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      inset 0 1px 0 rgb(var(--ds-inset) / var(--ds-inset-alpha));
     transform: translateY(-1px);
   }
 
   /* Input/Select styling - Glass effect */
   .dashbrd-input {
-    background: rgba(13, 15, 18, 0.6);
+    background: rgb(var(--ds-glass) / 0.6);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     @apply border border-dashboard-border rounded-lg px-4 py-2 text-dashboard-text placeholder-dashboard-text-muted;
@@ -106,56 +148,56 @@
   }
 
   .dashbrd-input:focus {
-    border-color: rgba(59, 130, 246, 0.35);
-    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25);
+    border-color: rgba(0, 153, 255, 0.45);
+    box-shadow: 0 0 0 1px rgba(0, 153, 255, 0.3);
   }
 
   .apple-input {
-    background: rgba(13, 15, 18, 0.6);
+    background: rgb(var(--ds-glass) / 0.6);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgb(var(--ds-border-light));
     @apply rounded-lg px-4 py-2 text-dashboard-text placeholder-dashboard-text-muted;
     @apply focus:outline-none;
     transition: all 0.2s ease;
   }
 
   .apple-input:focus {
-    border-color: rgba(59, 130, 246, 0.35);
-    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25);
+    border-color: rgba(0, 153, 255, 0.45);
+    box-shadow: 0 0 0 1px rgba(0, 153, 255, 0.3);
   }
 
   /* Glass input - explicit glass treatment for form fields */
   .glass-input {
-    background: rgba(255, 255, 255, 0.04);
+    background: rgb(var(--ds-glass) / 0.6);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgb(var(--ds-border-light));
     border-radius: 0.5rem;
-    @apply px-4 py-2 text-white placeholder-gray-500;
+    @apply px-4 py-2 text-dashboard-text placeholder-dashboard-text-muted;
     @apply focus:outline-none;
     transition: all 0.2s ease;
   }
 
   .glass-input:focus {
-    border-color: rgba(59, 130, 246, 0.35);
-    box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.25);
+    border-color: rgba(0, 153, 255, 0.45);
+    box-shadow: 0 0 0 1px rgba(0, 153, 255, 0.3);
   }
 
   .glass-input:hover {
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: rgb(var(--ds-border-light));
   }
 
   /* Glass surface - for auth cards, modals, overlays */
   .glass-surface {
-    background: rgba(13, 15, 18, 0.8);
+    background: rgb(var(--ds-glass) / 0.82);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgb(var(--ds-border));
     border-radius: 16px;
     box-shadow: 
-      0 8px 32px rgba(0, 0, 0, 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      0 8px 32px rgba(16, 24, 40, calc(var(--ds-shadow-alpha) + 0.1)),
+      inset 0 1px 0 rgb(var(--ds-inset) / var(--ds-inset-alpha));
   }
 
   /* Badge variations */

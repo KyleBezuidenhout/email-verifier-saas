@@ -5,9 +5,11 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { UserAvatar } from "./UserAvatar";
+import { useTheme } from "./ThemeProvider";
 
 export function Header() {
   const { user, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const router = useRouter();
   const pathname = usePathname();
   const [showMenu, setShowMenu] = useState(false);
@@ -71,8 +73,27 @@ export function Header() {
         </h1>
       </div>
 
-      {/* Right side: Plan badge, settings, and user menu */}
+      {/* Right side: theme toggle, plan badge, settings, and user menu */}
       <div className="flex items-center gap-3">
+        {/* Light / Dark toggle - one click, keeps blue accent in both modes */}
+        <button
+          onClick={toggleTheme}
+          className="p-2 rounded-lg hover:bg-dashboard-card text-dashboard-text-muted hover:text-dashboard-accent transition-colors"
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {theme === "dark" ? (
+            // Sun icon -> clicking goes to light mode
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          ) : (
+            // Moon icon -> clicking goes to dark mode
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          )}
+        </button>
         {user.plan && (
           <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border ${
             user.plan === "trial"

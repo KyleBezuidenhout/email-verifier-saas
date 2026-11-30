@@ -818,7 +818,7 @@ export default function SalesNavScraperPage() {
                           order.status === "queued" ? "text-blue-400" :
                           order.status === "processing" || order.status === "initialization" || order.status === "scraping" || order.status === "segmenting" ? "text-yellow-400" :
                           order.status === "failed" ? "text-red-400" :
-                          order.status === "pending" ? "text-purple-400" :
+                          order.status === "pending" ? "text-dashboard-text-muted" :
                           "text-dashboard-text-muted"
                         }`}
                       >

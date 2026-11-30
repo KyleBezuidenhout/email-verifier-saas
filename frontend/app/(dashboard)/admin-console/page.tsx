@@ -512,7 +512,7 @@ export default function AdminConsolePage() {
                             {job.processed_leads}/{job.total_leads} leads
                           </span>
                           {job.keys_allocated != null && (
-                            <span className="text-purple-400 text-xs font-medium" title="API keys actively assigned to this job">
+                            <span className="text-dashboard-accent text-xs font-medium" title="API keys actively assigned to this job">
                               {job.keys_allocated}/{fairshareStatus.total_keys ?? "?"} keys
                             </span>
                           )}
@@ -987,7 +987,7 @@ export default function AdminConsolePage() {
                     ? "bg-cyan-500/20 text-cyan-400"
                     : isEnrichment
                     ? "bg-blue-500/20 text-blue-400"
-                    : "bg-purple-500/20 text-purple-400";
+                    : "bg-dashboard-surface-alt text-dashboard-text-muted";
 
                   const typeLabel = isSalesNav
                     ? "Sales Nav"

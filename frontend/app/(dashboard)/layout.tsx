@@ -15,7 +15,7 @@ export default function DashboardLayout({
   return (
     <ProtectedRoute>
       <ImpersonationBanner />
-      <div className="min-h-screen flex bg-black relative">
+      <div className="min-h-screen flex bg-dashboard-bg relative">
         <Sidebar />
         <div className="flex-1 flex flex-col ml-[250px] relative z-10">
           <SubscriptionBanner />
